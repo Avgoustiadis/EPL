@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- design tokens ---------- */
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --card-2: #f1efe9;
+  --ink: #1b1b19;
+  --muted: #6b695f;
+  --line: #e4e1d8;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7ecfb;
+  --good: #1f8a4c;
+  --good-soft: #dcf2e4;
+  --good-ink: #116b37;
+  --bad: #c8402f;
+  --bad-soft: #fbe3de;
+  --warn: #a86e00;
+  --warn-soft: #fbefd2;
+  /* charts (validated reference palette, light) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --chart-ink: #666666;
+  --seq-1: #cce3fd;
+  --seq-2: #9dc8f7;
+  --seq-3: #6aabf1;
+  --seq-4: #338ced;
+  --seq-5: #2370cd;
+  --seq-6: #1757ac;
+  --seq-7: #0e3d7e;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #121211;
+  --card: #1c1c1a;
+  --card-2: #252522;
+  --ink: #efeee9;
+  --muted: #9c9a91;
+  --line: #31302c;
+  --accent: #7c9cf5;
+  --accent-ink: #0d1430;
+  --accent-soft: #232c45;
+  --good: #4cc283;
+  --good-soft: #173022;
+  --good-ink: #7fdaa8;
+  --bad: #ef7462;
+  --bad-soft: #3b1f1b;
+  --warn: #e6b143;
+  --warn-soft: #3a2f15;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --grid: #303030;
+  --axis: #474747;
+  --chart-ink: #9c9c9c;
+  --seq-1: #0e3d7e;
+  --seq-2: #1757ac;
+  --seq-3: #2370cd;
+  --seq-4: #338ced;
+  --seq-5: #6aabf1;
+  --seq-6: #9dc8f7;
+  --seq-7: #cce3fd;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-good-ink: var(--good-ink);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* feedback animations (disabled with prefers-reduced-motion) */
+@keyframes flash-good {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--good) 45%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.anim-good { animation: flash-good 0.45s ease-out; }
+.anim-bad { animation: shake 0.3s ease-in-out; }
+.anim-rise { animation: rise 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-good, .anim-bad, .anim-rise { animation: none; }
+  * { transition: none !important; }
+}
+
+.recharts-wrapper,
+.recharts-surface {
+  outline: none;
+}
